@@ -1,0 +1,48 @@
+# Git
+.git
+.gitignore
+
+# IDE
+.idea
+.vscode
+*.swp
+*.swo
+.cursor
+
+# Build artifacts
+bin/
+*.exe
+*.dll
+*.so
+*.dylib
+
+# Test files
+*_test.go
+**/testdata
+
+# Documentation
+*.md
+README.md
+LICENSE
+
+# Docker
+Dockerfile
+docker-compose.yaml
+.dockerignore
+
+# Config (будут скопированы явно)
+config/.env.local
+
+# Dependencies
+vendor/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Node (если есть)
+node_modules/
+package-lock.json

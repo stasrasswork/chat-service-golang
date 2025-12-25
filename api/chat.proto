@@ -1,0 +1,197 @@
+syntax = "proto3";
+
+package chat;
+
+option go_package = "chat_service/pkg/api/chatpb/api";
+
+import "google/protobuf/timestamp.proto";
+import "google/api/annotations.proto";
+
+
+message User {
+  string id = 1;
+  string username = 2;
+}
+
+message ChatRoom {
+  string id = 1;
+  string name = 2;
+  repeated User members = 3;
+  google.protobuf.Timestamp created_at = 4;
+}
+
+message Message {
+  string id = 1;
+  string room_id = 2;
+  string sender_id = 3;
+  string content = 4;
+  google.protobuf.Timestamp created_at = 5;
+}
+
+message GetRoomsRequest {}
+message GetRoomsResponse {
+  repeated ChatRoom rooms = 1;
+}
+
+message CreateRoomRequest {
+  string name = 1;
+}
+message CreateRoomResponse {
+  ChatRoom room = 1;
+}
+
+message GetRoomRequest {
+  string room_id = 1;
+}
+message GetRoomResponse {
+  ChatRoom room = 1;
+}
+
+message GetRoomMembersRequest {
+  string room_id = 1;
+}
+message GetRoomMembersResponse {
+  repeated User members = 1;
+}
+
+message AddRoomMemberRequest {
+  string room_id = 1;
+  string user_id = 2;
+}
+message AddRoomMemberResponse {
+  ChatRoom room = 1;
+}
+
+message RemoveRoomMemberRequest {
+  string room_id = 1;
+  string user_id = 2;
+}
+message RemoveRoomMemberResponse {
+  ChatRoom room = 1;
+}
+
+message GetMessagesRequest {
+  string room_id = 1;
+  int32 limit = 2;
+  int32 offset = 3;
+}
+message GetMessagesResponse {
+  repeated Message messages = 1;
+}
+
+message SendMessageRequest {
+  string room_id = 1;
+  string sender_id = 2;
+  string content = 3;
+}
+message SendMessageResponse {
+  Message message = 1;
+}
+
+message UpdateMessageRequest {
+  string message_id = 1;
+  string content = 2;
+}
+message UpdateMessageResponse {
+  Message message = 1;
+}
+
+message DeleteMessageRequest {
+  string message_id = 1;
+}
+message DeleteMessageResponse {
+  bool success = 1;
+}
+
+message TypingEvent {
+  string room_id = 1;
+}
+
+message TypingNotification {
+  string room_id = 1;
+  string user_id = 2;
+  string username = 3;
+}
+
+message ChatStreamRequest {
+  oneof event {
+    SendMessageRequest send_message = 1;
+    TypingEvent typing = 2;
+  }
+}
+
+message ChatStreamResponse {
+  google.protobuf.Timestamp timestamp = 1;
+  oneof event {
+    Message new_message = 2;
+    TypingNotification typing = 3;
+  }
+}
+
+service ChatService {
+  rpc GetRooms(GetRoomsRequest) returns (GetRoomsResponse) {
+    option (google.api.http) = {
+      get: "/api/chat/rooms"
+    };
+  }
+
+  rpc CreateRoom(CreateRoomRequest) returns (CreateRoomResponse) {
+    option (google.api.http) = {
+      post: "/api/chat/rooms"
+      body: "*"
+    };
+  }
+
+  rpc GetRoom(GetRoomRequest) returns (GetRoomResponse) {
+    option (google.api.http) = {
+      get: "/api/chat/rooms/{room_id}"
+    };
+  }
+
+  rpc GetRoomMembers(GetRoomMembersRequest) returns (GetRoomMembersResponse) {
+    option (google.api.http) = {
+      get: "/api/chat/rooms/{room_id}/members"
+    };
+  }
+
+  rpc AddRoomMember(AddRoomMemberRequest) returns (AddRoomMemberResponse) {
+    option (google.api.http) = {
+      post: "/api/chat/rooms/{room_id}/members"
+      body: "*"
+    };
+  }
+
+  rpc RemoveRoomMember(RemoveRoomMemberRequest) returns (RemoveRoomMemberResponse) {
+    option (google.api.http) = {
+      delete: "/api/chat/rooms/{room_id}/members/{user_id}"
+    };
+  }
+
+  rpc GetMessages(GetMessagesRequest) returns (GetMessagesResponse) {
+    option (google.api.http) = {
+      get: "/api/chat/rooms/{room_id}/messages"
+    };
+  }
+
+  rpc SendMessage(SendMessageRequest) returns (SendMessageResponse) {
+    option (google.api.http) = {
+      post: "/api/chat/rooms/{room_id}/messages"
+      body: "*"
+    };
+  }
+
+  rpc UpdateMessage(UpdateMessageRequest) returns (UpdateMessageResponse) {
+    option (google.api.http) = {
+      put: "/api/chat/messages/{message_id}"
+      body: "*"
+    };
+  }
+
+  rpc DeleteMessage(DeleteMessageRequest) returns (DeleteMessageResponse) {
+    option (google.api.http) = {
+      delete: "/api/chat/messages/{message_id}"
+    };
+  }
+
+  rpc Connect(stream ChatStreamRequest) returns (stream ChatStreamResponse);
+}

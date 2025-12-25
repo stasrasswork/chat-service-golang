@@ -1,0 +1,134 @@
+# Binaries
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+bin/
+dist/
+build/
+*.out
+
+# Test coverage
+cover.out
+coverage.out
+coverage.html
+*.test
+*.prof
+
+# Go workspace files
+go.work
+go.work.sum
+
+# Go modules (vendor directory)
+vendor/
+
+# Dependencies
+*.mod.bak
+*.sum.bak
+
+# Generated protobuf files (uncomment if you generate them during build)
+# pkg/api/chatpb/api/*.pb.go
+# pkg/api/chatpb/api/*.pb.gw.go
+# pkg/api/chatpb/api/*_grpc.pb.go
+
+# Google APIs (if downloaded)
+googleapis/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*.sublime-*
+.cursor/
+*.iml
+.project
+.classpath
+.settings/
+
+# OS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+Desktop.ini
+
+# Env files
+*.env
+*.env.local
+*.env.*.local
+.envrc
+!config/.env.local
+!config/.env.example
+
+# Logs
+*.log
+logs/
+*.log.*
+
+# Temporary files
+*.tmp
+*.temp
+tmp/
+temp/
+*.bak
+*.swp
+*~
+
+# Docker
+.dockerignore.bak
+docker-compose.override.yml
+.docker/
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+
+# Migrations (uncomment if you don't want to commit migrations)
+# migrations/*.sql
+
+# Build artifacts
+*.a
+*.o
+*.so
+*.dylib
+*.dll
+
+# Air (live reload tool)
+tmp/
+.air.toml.bak
+
+# Delve (debugger)
+__debug_bin
+
+# Local development
+.local/
+local/
+
+# Secrets and credentials
+secrets/
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+*.jks
+
+# Backup files
+*.backup
+*.old
+*_backup
+*_old
+
+
+
+
+
+
+
